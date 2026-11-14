@@ -65,7 +65,15 @@ def _articles(files):
         yield "\n".join(body)
 
 
+def _need_data():
+    """Stop before anything is written when the training files are missing: an empty cache would hide the shipped
+    vocabulary (results/vocab_wikitext103.json) that sampling and the figures read."""
+    if not TRAIN:
+        raise FileNotFoundError(f"WikiText-103 is not in {DATA}; data/README.md says how to fetch it")
+
+
 def _build():
+    _need_data()
     os.makedirs(CACHE, exist_ok=True)
     count = collections.Counter()
     for s in _articles(TRAIN):
@@ -85,13 +93,15 @@ def _build():
 
 def vocab():
     """(words by id, index): id - C0 into words; <unk> and <eos> have no entry."""
-    path = META if os.path.exists(META) else os.path.join(stories.ROOT, "results", "vocab_wikitext103.json")   # shipped copy
-    words = json.load(open(path))["words"]
+    words = json.load(open(META))["words"] if os.path.exists(META) else []
+    if not words:                                                # no cache, or an empty one an older version left
+        words = json.load(open(os.path.join(stories.ROOT, "results", "vocab_wikitext103.json")))["words"]   # shipped copy
     return words, {w: C0 + i for i, w in enumerate(words)}
 
 
 def _load():
     if "train" not in _cache:
+        _need_data()
         if not os.path.exists(META):
             _build()
         meta = json.load(open(META))
