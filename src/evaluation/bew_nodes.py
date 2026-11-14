@@ -3,15 +3,18 @@
 much lower degree. Per copy position of Table 3, BEW with 32, 64, 100 and 200 nodes against the stored shares
 (results/<tag>_word_evidence.json, D/2 nodes): the largest share error, the completeness gap, and the time per word.
 
-    python src/bew_nodes.py [--n N]      Writes results/bew_nodes.json (minutes on a laptop GPU).
+    python src/evaluation/bew_nodes.py [--n N]      Writes results/bew_nodes.json (minutes on a laptop GPU).
 """
 import json
+import pathlib
 import sys
 import time
 
 import numpy as np
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tasks
 from models import build

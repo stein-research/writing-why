@@ -37,7 +37,8 @@ from qiskit.circuit.library import StatePreparation
 from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime import fake_provider
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tinywords
 from models import Frozen, build
@@ -66,11 +67,11 @@ noisy_sim, ideal_sim = AerSimulator.from_backend(backend), AerSimulator()
 
 class Device:
     """The circuits on an IBM device, one SamplerV2 job per block, through Seeing Why's hardware ledger
-    (src/ibm_jobs.py: a job is never paid for twice, a lost wait is fetched by its id, the quota is
+    (src/hardware/ibm_jobs.py: a job is never paid for twice, a lost wait is fetched by its id, the quota is
     checked before sending, every job recorded), kept in this project's ibm_jobs/."""
 
     def __init__(self, backend_name, keys, account, submit, purpose):
-        import ibm_jobs                               # src/ibm_jobs.py; the ledger is ibm_jobs/ at the repository root
+        import ibm_jobs                               # src/hardware/ibm_jobs.py; the ledger is ibm_jobs/ at the repository root
         # the quota check's cost per circuit: this ledger has no done job yet (default 2 s); Reading Why's ibm_kingston
         # jobs of the same 5-qubit Hadamard tests at 2,000 shots used 0.537-0.543 s a circuit (21 jobs), so 0.6
         ibm_jobs.seconds_per_circuit = lambda name, default=2.0: 0.6

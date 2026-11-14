@@ -6,6 +6,10 @@
 """
 import json, sys
 import numpy as np, torch
+import pathlib
+
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 tag = sys.argv[1]
 nd = int(sys.argv[sys.argv.index("--double") + 1]) if "--double" in sys.argv else 10

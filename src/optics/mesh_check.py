@@ -15,6 +15,7 @@ Decompositions are cached in results/<tag>_mesh.npz.
 """
 import json
 import os
+import pathlib
 import sys
 import time
 
@@ -22,6 +23,8 @@ import numpy as np
 import torch
 from interferometer.main import Interferometer, Beamsplitter, square_decomposition
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tasks
 from compile_optics import compiled
 from models import build

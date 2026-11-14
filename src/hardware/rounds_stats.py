@@ -14,7 +14,7 @@ Per run (the run under the criteria, ledger 9b53c5922d387e4d; the twirled diagno
 And the transpiled circuits as sent, run on the ideal simulator and on the FakeKingston noise model (20,000 shots):
 acceptance, TV to P_n, TV to the nearest other P_m, top share, odd share.
 
-    python src/rounds_stats.py      Writes results/rounds_stats.json (a minute).
+    python src/hardware/rounds_stats.py      Writes results/rounds_stats.json (a minute).
 """
 import json
 

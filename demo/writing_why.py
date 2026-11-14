@@ -8,7 +8,7 @@ exact Born evidence per word (BEW).
     r = ww.explain(m, story.ids, story.find("ball", 2)) # the second "ball"
     ww.show(story, r)                                  # the story with each earlier word's share as a chip
 
-The sampling loop is src/sample.py's, step for step, so a seed and a draw number give the same story there and here.
+The sampling loop is src/core/sample.py's, step for step, so a seed and a draw number give the same story there and here.
 BEW: integrated gradients of P(w) - 1/V with every normaliser held, by degree // 2 Gauss-Legendre nodes, which is
 exact for that polynomial; the current word stays at its amplitude, so the earlier words' shares sum to
 P(w) - 1/V - F_q (F_q, the query-only baseline term, is tiny for the 16-pass model).
@@ -27,7 +27,8 @@ import numpy as np
 import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path[:0] = sorted(os.path.join(ROOT, "src", g) for g in os.listdir(os.path.join(ROOT, "src"))   # its folders
+                      if os.path.isdir(os.path.join(ROOT, "src", g)) and g != "__pycache__")
 import evidence as E                    # noqa: E402
 import stories                          # noqa: E402
 from models import build                # noqa: E402
@@ -97,7 +98,7 @@ class _Wrap:
 
 def write(model, prompt, words=250, temp=0.7, top_p=0.9, seed=0, draws=1, only=None, live=False, delay=0.03,
           width=100):
-    """Draw `draws` stories from one generator seeded with `seed` (as src/sample.py) and return draw `only` (1-based;
+    """Draw `draws` stories from one generator seeded with `seed` (as src/core/sample.py) and return draw `only` (1-based;
     the last when None). Sampling: p^(1/temp), renormalised, the smallest set of words holding top_p.
     live: print the returned draw word by word as it is written (`delay` seconds between words, lines broken at
     spaces within `width` characters); the words and the checksum are the same as without it."""

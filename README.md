@@ -91,7 +91,11 @@ are in [docs/run-locally.md](docs/run-locally.md) and [docs/check-and-repeat-ibm
 | | |
 |---|---|
 | [`demo/`](demo/) | the two notebooks and their engine, [`writing_why.py`](demo/writing_why.py) |
-| [`src/`](src/) | the models, the trainer, sampling, the exact evidence and the evaluations, the optical compile and its mesh check, and the scripts that draw the figures |
+| [`src/core/`](src/core/) | the models, the datasets' words, the exact evidence (BEW), the trainer and sampling |
+| [`src/evaluation/`](src/evaluation/) | the paper's checks of the evidence: deletion, rankings, node counts, the held path |
+| [`src/optics/`](src/optics/) | the exact optical compile, the multipass cell, the mesh check and the n-pass formula |
+| [`src/hardware/`](src/hardware/) | the IBM job ledger, the device run and the post-selected rounds |
+| [`src/figures/`](src/figures/) | the scripts that draw the figures |
 | [`results/`](results/) | the trained models (three seeds of each model of the paper, the pass-count ladder, the mesh fine-tune), the evaluation records and checks, the device runs and their plans, and the two vocabularies |
 | [`data/`](data/) | where TinyStories V2 and WikiText-103 go (downloaded and checked, not stored) |
 | [`docs/`](docs/) | [running it locally and reproducing the paper](docs/run-locally.md); [checking and repeating the IBM runs](docs/check-and-repeat-ibm.md); the figures of this page |

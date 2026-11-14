@@ -11,14 +11,18 @@ Rankings: the model's main evidence (BEW; integrated gradients for the softmax m
 attention (last block, mean of heads), integrated gradients of the real P (Born models, 512 nodes, as held_path.py),
 and recency (the later word first). Bootstrap 95 % intervals over positions as word_evidence.py. Float64.
 
-    python src/decisive.py           Writes results/decisive.json (minutes on a laptop GPU).
+    python src/evaluation/decisive.py           Writes results/decisive.json (minutes on a laptop GPU).
 """
 import json
+import pathlib
+import sys
 
 import numpy as np
 import torch
 from scipy.stats import spearmanr
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tasks
 from models import Frozen, build

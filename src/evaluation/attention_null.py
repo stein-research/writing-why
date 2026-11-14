@@ -10,14 +10,18 @@ evidence    function (iii) of Section 4.5 (hw_word.py --devnum: block 1's numera
             (results/hw_word_devnum_*.json) put about these shares, as --devpower does, and the exact shares outside
             counted. Would the test notice an uninformative block-1 attention?
 
-    python src/attention_null.py      Writes results/attention_null.json (about 15 minutes on a laptop GPU).
+    python src/evaluation/attention_null.py      Writes results/attention_null.json (about 15 minutes on a laptop GPU).
 """
 import json
 import math
+import pathlib
+import sys
 
 import numpy as np
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tinywords
 from models import Frozen, build

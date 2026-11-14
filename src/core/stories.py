@@ -25,7 +25,7 @@ import numpy as np
 UNK, C0, N_CHAR = 1, 2, 60
 V = C0 + N_CHAR
 L = 128
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # the repository
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repository
 PATH = os.environ.get("WRITING_WHY_TINYSTORIES",
                       os.path.join(ROOT, "data", "tinystories", "TinyStoriesV2-GPT4-valid.txt"))
 _cache = {}

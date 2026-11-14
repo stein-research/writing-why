@@ -13,15 +13,18 @@ position of Table 3 (results/words_born-therm16p2_s0_word_evidence.json), along 
   plain     the plain readout's held F with Z, its scale, or its hidden normalisers recomputed (its P is normalised by
             Z, which plays the part of |u|).
 
-    python src/held_sets.py [--n N]     Writes results/held_sets.json (minutes on a laptop GPU).
+    python src/evaluation/held_sets.py [--n N]     Writes results/held_sets.json (minutes on a laptop GPU).
 """
 import json
+import pathlib
 import sys
 
 import numpy as np
 import torch
 from scipy.stats import spearmanr
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tasks
 from models import Frozen, build

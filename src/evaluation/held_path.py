@@ -12,16 +12,20 @@ On the copy positions of Table 3 (results/<born tag>_word_evidence.json, the mod
   held-free check: gradient x input rescaled to sum to F - F_q, the ratio of its shares to BEW's (k_eff).
 Bootstrap 95 % intervals over positions as word_evidence.py. Float64.
 
-    python src/held_path.py words_born-therm16p2_s0 words_born-p2r16_s0 [--nodes 512]
+    python src/evaluation/held_path.py words_born-therm16p2_s0 words_born-p2r16_s0 [--nodes 512]
 Writes results/held_path.json.
 """
 import argparse
 import json
+import pathlib
+import sys
 import time
 
 import numpy as np
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tasks
 from models import Frozen, build

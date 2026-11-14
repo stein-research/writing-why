@@ -6,11 +6,15 @@ at a time, after one warm-up; GPU, float64 for Born (as word_evidence.py), CUDA 
 """
 import argparse
 import json
+import pathlib
+import sys
 import time
 
 import numpy as np
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import evidence as E
 import tasks
 from models import build

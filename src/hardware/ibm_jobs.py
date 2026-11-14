@@ -23,10 +23,10 @@ Each folder holds:
   properties.json  the backend's calibration at sending time (T1, T2, gate and readout errors), when IBM gives it
 ibm_jobs/index.md lists every job, one line each (rewritten after every change).
 
-Run:  python src/ibm_jobs.py list                       every job
-      python src/ibm_jobs.py check --keys <file>        log in (sends no job): usable or not, quota left
-      python src/ibm_jobs.py show <key or job id>       one job's record and counts (local, no network)
-      python src/ibm_jobs.py fetch <job id> --keys <file>   bring a job run before the ledger in (reads, sends nothing)
+Run:  python src/hardware/ibm_jobs.py list                       every job
+      python src/hardware/ibm_jobs.py check --keys <file>        log in (sends no job): usable or not, quota left
+      python src/hardware/ibm_jobs.py show <key or job id>       one job's record and counts (local, no network)
+      python src/hardware/ibm_jobs.py fetch <job id> --keys <file>   bring a job run before the ledger in (reads, sends nothing)
 IBM shows a job only to the account that ran it, so reading one back needs that account's key; the keys file
 (outside the repository) stays the only place a key lives.
 """
@@ -40,7 +40,7 @@ import platform
 import subprocess
 import sys
 
-HERE = pathlib.Path(__file__).resolve().parent.parent                # the repository root
+HERE = pathlib.Path(__file__).resolve().parents[2]                  # the repository root
 LEDGER = HERE / "ibm_jobs"
 
 
@@ -264,7 +264,7 @@ def write_index():
                     f"{r.get('purpose', '')} | [{rec.parent.name}]({rec.parent.name}/record.json) |")
     LEDGER.mkdir(exist_ok=True)
     (LEDGER / "index.md").write_text(
-        "# IBM hardware jobs\n\nEvery job run for the paper (written by `src/ibm_jobs.py`; account details removed). Quantum seconds as "
+        "# IBM hardware jobs\n\nEvery job run for the paper (written by `src/hardware/ibm_jobs.py`; account details removed). Quantum seconds as "
         "IBM reports them.\n\n| created (UTC) | backend | job id | status | circuits x shots | quantum s | purpose | "
         "record |\n|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 

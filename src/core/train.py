@@ -9,12 +9,16 @@ import argparse
 import json
 import math
 import os
+import pathlib
+import sys
 import time
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import compile_optics
 import tasks
 from models import build, count

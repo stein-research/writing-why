@@ -15,12 +15,16 @@ probability  S_n = sum_w t_w^{2n} / V.  This script computes S_n on the trained 
   (e) the top-16 cells of one position, for the 4-qubit toy of npass_toy.py.
 
 The first 64 validation windows (as the optics checks of Section 4.4), 4 at a time, CPU, float64.
-Run from the repository root:  python src/npass_quantum.py   (about 4 GB of memory)
+Run from the repository root:  python src/hardware/npass_quantum.py   (about 4 GB of memory)
 Writes results/npass_quantum.json.
 """
 import json, math, os, sys
+import pathlib
 import torch
 torch.set_num_threads(4)
+
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tasks
 from models import build
 from compile_optics import inner

@@ -10,7 +10,10 @@ Results also to results/npass_check.json.
     python npass_check.py      # first 8 validation windows, CPU, float64, about a minute
 """
 import json, math, sys, torch
-sys.path.insert(0, ".")
+import pathlib
+
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tasks
 from models import build
 from compile_optics import inner

@@ -15,11 +15,11 @@ n = 0 (H and measure) is the readout control: uniform words, every shot kept.
 Measures per n: acceptance against S_n; total-variation distance of the kept words to P_n, to the uniform
 distribution and to P_{n'} of the other n; the top word's kept share against its ideal share.
 
-    python src/rounds_hw.py                       ideal and FakeKingston-noise simulation (no job); results/rounds_sim.json
-    python src/rounds_hw.py --device ibm_kingston [--submit]
+    python src/hardware/rounds_hw.py                       ideal and FakeKingston-noise simulation (no job); results/rounds_sim.json
+    python src/hardware/rounds_hw.py --device ibm_kingston [--submit]
                                               through the ledger (ibm_jobs/): without --submit a dry run (transpiled,
                                               recorded, not sent); with --submit one SamplerV2 job; results/rounds_hw.json
-    python src/rounds_hw.py --power 20            how often the criteria (judge) pass: ideal and FakeKingston, 20 draws
+    python src/hardware/rounds_hw.py --power 20            how often the criteria (judge) pass: ideal and FakeKingston, 20 draws
                                               each; results/rounds_plan.json
 Options: --shots 20000 (default), --ns 0,1,2,4; --twirl (Pauli twirling of the two-qubit gates) and --no-dd (no
 dynamical decoupling): post-hoc diagnostics of the first run, written to results/rounds_hw_twirl.json / _nodd.json.
@@ -34,7 +34,7 @@ from qiskit.circuit.library import UCRYGate
 from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime import fake_provider
 
-HERE = pathlib.Path(__file__).resolve().parent
+HERE = pathlib.Path(__file__).resolve().parents[1]                  # src/
 args = sys.argv[1:]
 opt = lambda k, d: args[args.index(k) + 1] if k in args else d
 SHOTS = int(opt("--shots", "20000"))
@@ -137,8 +137,7 @@ elif "--device" not in args:
                   f"({r['top_share_ideal']:.3f})  {r.get('transpiled', '')}", flush=True)
     (HERE.parent / "results/rounds_sim.json").write_text(json.dumps(dict(shots=SHOTS, ns=NS, words=toy["words"], **out), indent=1))
 else:
-    sys.path.insert(0, str(HERE))
-    import ibm_jobs                               # src/ibm_jobs.py; the ledger is ibm_jobs/ at the repository root
+    import ibm_jobs                               # src/hardware/ibm_jobs.py; the ledger is ibm_jobs/ at the repository root
     counts, folder = ibm_jobs.sampler_counts(
         circs, opt("--device", "ibm_kingston"), SHOTS, opt("--keys", "ibmq_keys.txt"),
         int(opt("--account", "0")), "the n-pass readout as n post-selected rounds, 16 words on 4 qubits, n = "

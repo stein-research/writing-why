@@ -3,7 +3,7 @@ the 32 calibration readings about their fitted line (slope and offset, the fit h
 parameters taken out (ddof = 2), against the scatter shot noise alone gives at the measured values,
 sqrt(mean((1 - p^2) / shots)).
 
-    python src/error_budget.py        Reads ibm_jobs/*/record.json and counts.json; writes results/error_budget.json.
+    python src/hardware/error_budget.py        Reads ibm_jobs/*/record.json and counts.json; writes results/error_budget.json.
 """
 import glob
 import json

@@ -12,6 +12,7 @@ python fig_overview.py [--out figures/overview]
 """
 import glob
 import json
+import pathlib
 import sys
 
 import matplotlib
@@ -24,6 +25,8 @@ import torch
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.patches import Arc, FancyArrowPatch, FancyBboxPatch, Rectangle
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tinywords
 from models import build
 

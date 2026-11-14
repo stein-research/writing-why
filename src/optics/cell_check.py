@@ -12,16 +12,20 @@ For each setting: next-word accuracy on the 64 validation windows of Table 6 (th
 with a target), its change from the ideal cell computed by the same code, and the median total-variation distance
 to the ideal P_16. Two draws of the loss pattern per sigma.
 
-Run from the repository root:  python src/cell_check.py   (about 4 GB; minutes)   Writes results/cell_check.json.
+Run from the repository root:  python src/optics/cell_check.py   (about 4 GB; minutes)   Writes results/cell_check.json.
 """
 import json
 import math
 import os
+import pathlib
 import sys
 
 import torch
 
 torch.set_num_threads(4)
+
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tasks
 from compile_optics import inner
 from models import build

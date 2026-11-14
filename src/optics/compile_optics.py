@@ -31,10 +31,13 @@ perplexity when the SLM mask (amplitude only: the camera reads |T|^(2n)) is writ
 """
 import json
 import math
+import pathlib
 import sys
 
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import tasks
 from models import build
 

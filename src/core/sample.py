@@ -6,10 +6,14 @@ Born samples from its own P_v, softmax from its softmax; both sharpened the same
 """
 import argparse
 import json
+import pathlib
+import sys
 
 import numpy as np
 import torch
 
+sys.path[:0] = sorted(str(p) for p in pathlib.Path(__file__).resolve().parents[1].iterdir()
+                      if p.is_dir() and p.name != "__pycache__")       # the folders of src/: modules import by name
 import stories
 from models import build
 
