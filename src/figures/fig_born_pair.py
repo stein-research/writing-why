@@ -99,8 +99,8 @@ def box(x, y, kind, title, sub=None, w=BW, h=BH, fs=15.5, meas=False, icon=None,
                                 fc=F[kind], ec=INK, lw=1.2, zorder=3))
     tx = x                                              # centred (icons sit at the left edge)
     if sub:
-        ax.text(tx, y + 0.17, title, ha="center", va="center", fontsize=fs, color=INK, zorder=5)
-        ax.text(tx + sdx, y - 0.21, sub, ha="center", va="center", fontsize=sfs, color=MUTED, zorder=5)
+        ax.text(tx, y + h / 2 - (BH / 2 - 0.17), title, ha="center", va="center", fontsize=fs, color=INK, zorder=5)   # same gap under the top in a taller box
+        ax.text(tx + sdx, y + h / 2 - (BH / 2 - 0.17) - 0.38 - 0.11 * sub.count("\n"), sub, ha="center", va="center", fontsize=sfs, color=MUTED, zorder=5)
     else:
         ax.text(tx, y, title, ha="center", va="center", fontsize=fs, color=INK, zorder=5)
     if icon:
@@ -185,7 +185,7 @@ def column(x, thermal):
                                 boxstyle="round,pad=0,rounding_size=0.25", fc=F["blk"], ec=INK, lw=1.2, zorder=1))
     ax.text(x + BW / 2 + 0.58, (BLOCK[0] + BLOCK[1]) / 2, r"$\times 2$", ha="left", va="center", fontsize=17,
             color=INK)
-    AH = BH + 0.34                                      # two lines: the weights, then the value sum
+    AH = BH + 0.22                                      # two lines: the weights, then the value sum
     box(x, Y["att"] + (AH - BH) / 2, "att", "Interferometers", "controller: " + r"$w_{ij} = |\langle q_i|k_j\rangle|^2$ / row sum"
         + "\n" + r"$\to$ attenuators; value fields $\Sigma_j\, w_{ij} W_V h_j$", h=AH, meas=True,
         icon=i_interf, sfs=11.6, sdx=0.3)
