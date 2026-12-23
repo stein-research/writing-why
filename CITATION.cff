@@ -43,4 +43,7 @@ preferred-citation:
       given-names: Rangsan
       orcid: "https://orcid.org/0009-0009-5417-5571"
   year: 2026
-  journal: "preprint (arXiv identifier to be added on submission)"
+  doi: "10.5281/zenodo.25572029"
+  publisher:
+    name: Zenodo
+  notes: "Preprint"
