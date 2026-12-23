@@ -185,13 +185,15 @@ def column(x, thermal):
                                 boxstyle="round,pad=0,rounding_size=0.25", fc=F["blk"], ec=INK, lw=1.2, zorder=1))
     ax.text(x + BW / 2 + 0.58, (BLOCK[0] + BLOCK[1]) / 2, r"$\times 2$", ha="left", va="center", fontsize=17,
             color=INK)
-    box(x, Y["att"], "att", "Interferometers", r"controller: $|\langle q_i|k_j\rangle|^2$ / row sum, $+\,k_\mathrm{ref}$", meas=True,
-        icon=i_interf, sfs=12.4, sdx=0.32)
+    AH = BH + 0.34                                      # two lines: the weights, then the value sum
+    box(x, Y["att"] + (AH - BH) / 2, "att", "Interferometers", "controller: " + r"$w_{ij} = |\langle q_i|k_j\rangle|^2$ / row sum"
+        + "\n" + r"$\to$ attenuators; value fields $\Sigma_j\, w_{ij} W_V h_j$", h=AH, meas=True,
+        icon=i_interf, sfs=11.6, sdx=0.3)
     box(x, Y["an1"], "norm", "Beam splitter", h=0.56, fs=15, icon=i_bs)
     box(x, Y["ff"], "ff", "Balanced reading", r"$\Sigma_{j=1}^{4}\,$Re$[(W_j h)\overline{(V_j h)}]$", meas=True,
         sfs=14.0, sdx=0.1, icon=i_interf)
     box(x, Y["an2"], "norm", "Beam splitter", h=0.56, fs=15, icon=i_bs)
-    arrow(x, Y["att"] + BH / 2, x, Y["an1"] - 0.25)
+    arrow(x, Y["att"] - BH / 2 + AH, x, Y["an1"] - 0.25)
     arrow(x, Y["an1"] + 0.25, x, Y["ff"] - BH / 2)
     arrow(x, Y["ff"] + BH / 2, x, Y["an2"] - 0.25)
     residual(x, Y["att"] - BH / 2 - 0.19, Y["an1"])
