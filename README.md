@@ -70,6 +70,9 @@ e_t = a_t \int_0^1 \frac{\partial F}{\partial a_t}(\alpha a_{\lt i},\, a_i)\,d\a
   passes BEW closely matches gradient × input. Integrated gradients of the real probability agree far better with the
   model's own word deletions: Spearman 0.70, against 0.21 for BEW.
 - **Why.** One held normaliser, the readout's scale, causes most of the fall near the input.
+- **One step back.** Exact shares of the last hidden state, read out by the model's own readout, agree with the
+  deletions at 0.71 to 0.74 on 16 passes (three seeds). They are exact for that state, not for the probability, and
+  plain gradient × input of the real probability still ranks the words best (0.90).
 - **Light.** In simulation the weights compile exactly to an opto-electronic system; the paper lists what it
   idealises.
 
