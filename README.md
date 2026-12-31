@@ -21,8 +21,9 @@ Companion to the paper by Teerawat Tongloy<sup>1</sup>, Jiraporn Pongsopa<sup>2<
 overlaps measured on IBM's ibm_kingston. Red words count for "park", blue against it.*
 
 A small causal language model in which every nonlinearity on the light is a quadratic detection, so the next word
-is drawn from a Born probability. Passing light *n* times through one mask sharpens the readout towards a softmax,
-while each word's probability stays a ratio of polynomials in the words' amplitudes. With its normalisers held, the
+is drawn from a Born probability; a classical controller between detections forms attention and the
+normalisations. Passing light *n* times through one mask sharpens the readout towards a softmax, while the readout
+stays a ratio of polynomials in its state ψ. With every normaliser held, including those that define ψ, the
 evidence for every word it writes, the **Born evidence per word (BEW)**, is then exact. The paper also measures how
 far that exactness goes.
 
@@ -37,7 +38,7 @@ passes light through one mask 16 times, |1 + gψ/16|³².*
 P_n(w) = \frac{|1+g\psi_w/n|^{2n}}{\sum_v |1+g\psi_v/n|^{2n}}, \qquad \lim_{n\to\infty} P_n(w) = \frac{e^{2g\,\mathrm{Re}\,\psi_w}}{\sum_v e^{2g\,\mathrm{Re}\,\psi_v}}.
 ```
 
-- At every finite *n* the readout is a normalised tempered exponential, a ratio of polynomials; only the limit is
+- At every finite *n* the readout is a normalised tempered exponential, a ratio of polynomials in ψ; only the limit is
   the softmax.
 - On qubits the *n* passes are *n* post-selected rounds; their acceptance rate is the light that reaches the camera.
 
@@ -64,8 +65,8 @@ e_t = a_t \int_0^1 \frac{\partial F}{\partial a_t}(\alpha a_{\lt i},\, a_i)\,d\a
 - **Writing.** Sixteen passes come within 2.2 points of a softmax transformer of the same size. The same body read at
   the softmax limit scores the same, so replacing the readout by its limit did not close the gap under the training
   setup tested.
-- **Exact, and its limit.** BEW is exact for the held polynomial (gap 5e-11), but that polynomial follows the
-  probability only near the input. With the earlier words scaled by 0.99 it keeps 10.5 % of its value, while the
+- **Exact, and its limit.** BEW is exact for the held polynomial (gap 5e-11), but that polynomial matches the
+  probability at the input and can diverge sharply under small changes of the amplitudes. With the earlier words scaled by 0.99 it keeps 10.5 % of its value, while the
   probability keeps 99.5 %. So on 16
   passes BEW closely matches gradient × input. Integrated gradients of the real probability agree far better with the
   model's own word deletions: Spearman 0.70, against 0.21 for BEW.
@@ -82,7 +83,7 @@ e_t = a_t \int_0^1 \frac{\partial F}{\partial a_t}(\alpha a_{\lt i},\, a_i)\,d\a
 
 | on ibm_kingston | result |
 |---|---|
-| the attention overlaps, read by Hadamard tests (two prompts, one deletion) | the model's top word in every run; with block 1's measured attention, 14 of 15 word shares within shot noise of the exact ones (14 of 15 outside with an uninformative attention) |
+| the attention overlaps, read by Hadamard tests (two prompts, one deletion) | the model's top word in every run; with block 1's measured attention, 14 of 15 exact word shares within 95 % percentile intervals from shot-noise resampling, a consistency check on two prompts (14 of 15 outside with an uninformative attention) |
 | the readout as post-selected rounds, 16 words on 4 qubits, n = 1, 2, 4 | failed the criteria fixed before the job at n = 2 and 4 (a coherent two-qubit error); with gate twirling, a diagnostic after the fact, it passed them and moved towards the softmax limit as *n* grew |
 
 Eight jobs, 436 quantum seconds, every one recorded in [`ibm_jobs/`](ibm_jobs/) with its raw counts. A demonstration,
